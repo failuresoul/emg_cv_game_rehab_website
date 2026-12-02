@@ -51,6 +51,8 @@ export interface ExerciseResult {
   reps: ExerciseRep[];
   fullReps: number;
   partialReps: number;
+  /** The repetitions this exercise asked for, which a test setting may have changed. */
+  targetReps: number;
   /** Reps, full or partial, with compensation held for at least the sustain time. */
   compensatedReps: number;
   /** compensatedReps as a share of all recorded reps, from 0 to 1; 0 with no reps. */
@@ -301,6 +303,7 @@ export class ExerciseRunner {
       reps,
       fullReps: this.counter.fullReps,
       partialReps: this.counter.partialReps,
+      targetReps: this.definition.targetReps,
       compensatedReps,
       compensationRate: reps.length > 0 ? compensatedReps / reps.length : 0,
       bestPeak: peaks.length > 0 ? pickBest(...peaks) : null,

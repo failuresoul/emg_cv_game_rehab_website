@@ -31,6 +31,7 @@ function result(changes: Partial<ExerciseResult> = {}): ExerciseResult {
     ],
     fullReps: 1,
     partialReps: 0,
+    targetReps: 10,
     compensatedReps: 1,
     compensationRate: 1,
     bestPeak: 101,
@@ -217,5 +218,12 @@ describe("ExerciseRunner with a personal target", () => {
 describe("saveRetryDelay", () => {
   it("backs off 1, 2 and 4 seconds", () => {
     expect([0, 1, 2].map(saveRetryDelay)).toEqual([1000, 2000, 4000]);
+  });
+});
+
+describe("toWarmupPayload, the target used", () => {
+  it("saves the repetitions the exercise actually asked for", () => {
+    // A test setting can shorten an exercise; "goal reached" must compare with that target.
+    expect(toWarmupPayload(result({ targetReps: 4, fullReps: 4 })).target_reps).toBe(4);
   });
 });

@@ -141,6 +141,7 @@ function result(changes: Partial<ExerciseResult> = {}): ExerciseResult {
     reps: [],
     fullReps: 10,
     partialReps: 0,
+    targetReps: 10,
     compensatedReps: 0,
     compensationRate: 0.1,
     bestPeak: 98,

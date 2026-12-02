@@ -101,7 +101,8 @@ export function toWarmupPayload(
       : null,
     full_reps: result.fullReps,
     partial_reps: result.partialReps,
-    target_reps: definition.targetReps,
+    // The target actually used, so that "goal reached" compares like with like.
+    target_reps: result.targetReps,
     best_peak: result.bestRawPeak,
     mean_duration_ms: result.meanDurationMs,
     active_time_ms: result.activeTimeMs,

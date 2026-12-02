@@ -4,6 +4,10 @@ All notable changes to MuVi Rehab (code name MotionLab). The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed (warm-up results save the target actually used)
+
+- A shortened exercise (test settings) saved the full target of 10, so 4 of 4 reps read as "goal not reached". `ExerciseResult.targetReps` now carries the target used, and `toWarmupPayload` saves it as `target_reps`.
+
 ### Fixed (warm-up shoulder raises; a slower difficulty climb)
 
 - **The forward and side raises count again.** A webcam above the screen, with the elbow below the picture, reads a relaxed arm as 40–60°, so the fixed 30° rest line was never reached and no repetition counted. The raises now learn the patient's own rest: once the arm holds still for 1 s (within 8°, below 65°), the rest line moves to just above it, and the target moves up if needed so that a repetition is still a lift of at least 25° (`AdaptiveRest` in `web/src/warmup/repCounter.ts`). The gauge shows the lines in use. Replaying `shadik_full.json`: the forward raise counts 3 of 3 (was 0).
